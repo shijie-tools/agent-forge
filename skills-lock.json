@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "skills": {
+    "receiving-code-review": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "path": "skills/receiving-code-review",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "ruff": {
+      "source": "astral-sh/agent-plugins",
+      "sourceType": "github",
+      "path": "plugins/astral/skills/ruff",
+      "commit": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+      "license": "Apache-2.0 OR MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "sharp-edges": {
+      "source": "trailofbits/skills",
+      "sourceType": "github",
+      "path": "plugins/sharp-edges/skills/sharp-edges",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "license": "CC-BY-SA-4.0",
+      "installMode": "copy",
+      "modified": false
+    },
+    "systematic-debugging": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "path": "skills/systematic-debugging",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "test-driven-development": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "path": "skills/test-driven-development",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "uv": {
+      "source": "astral-sh/agent-plugins",
+      "sourceType": "github",
+      "path": "plugins/astral/skills/uv",
+      "commit": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+      "license": "Apache-2.0 OR MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "verification-before-completion": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "path": "skills/verification-before-completion",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
+    }
+  }
+}
