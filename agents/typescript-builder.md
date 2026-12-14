@@ -46,7 +46,7 @@ Load these when the task calls for them:
 ## Return format
 
 1. **Status**: `COMPLETED`, or `BLOCKED` with the exact missing input, conflict or failure.
-2. **Changes**: the output of `git diff --stat`, then one line per file saying what changed and why, so the main agent can review the diff without rereading the code.
+2. **Changes**: the output of `git status --short` and of `git diff --stat` (which leaves out new, untracked files), then one line per file saying what changed and why, so the main agent can review the diff without rereading the code.
 3. **Tests**: the tests written first, with the failing output before the change and the passing output after.
 4. **Verification**: each command run, its exit code and its verbatim summary lines.
 5. **Notes**: out-of-scope findings, risks, and decisions the main agent should confirm with the user, or `None`.
