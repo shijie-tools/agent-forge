@@ -63,6 +63,24 @@
       "license": "MIT",
       "installMode": "copy",
       "modified": false
+    },
+    "vite": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "path": "skills/vite",
+      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
+    },
+    "vitest": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "path": "skills/vitest",
+      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "license": "MIT",
+      "installMode": "copy",
+      "modified": false
     }
   }
 }
