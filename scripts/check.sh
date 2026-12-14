@@ -36,11 +36,13 @@ expect() { # expect <exit code> <bash command>
   [ "$code" = "$1" ] || fail "hook exited $code, expected $1, for: $2"
 }
 for cmd in 'git commit -m x' 'git add .' 'git push origin main' 'cd repo && git reset --hard' \
-  'git -C sub checkout main' 'git --no-pager stash' 'uv run pytest; git clean -fd' 'git restore a.py'; do
+  'git -C sub checkout main' 'git --no-pager stash' 'uv run pytest; git clean -fd' 'git restore a.py' \
+  'npx --no -- vitest run && git stash' 'npm run build; git add -A'; do
   expect 2 "$cmd"
 done
 for cmd in 'git status --short' 'git diff -- src/reset.py' 'git log --oneline -5' 'git show HEAD' \
-  'uv run pytest' 'git -C sub diff' 'grep -n digit file.py' 'git log --grep commit'; do
+  'uv run pytest' 'git -C sub diff' 'grep -n digit file.py' 'git log --grep commit' \
+  'npx --no -- vitest run src/git/commit.test.ts' 'npx --no -- biome check src/reset.ts' 'npm run build'; do
   expect 0 "$cmd"
 done
 
