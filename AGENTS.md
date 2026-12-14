@@ -1,6 +1,6 @@
 # agent-forge Rules
 
-Authoring rules for this repository: the single source of the user's reusable, project-agnostic Claude Code subagents, skills and hooks. They are installed into `~/.claude/` (see README) and used from every project.
+Authoring rules for this repository: the single source of the user's reusable, project-agnostic subagents, skills and hooks. They are written for Claude Code and installed into `~/.claude/`; the agents and skills are also installed for Codex and Antigravity (see README). All are used from every project.
 
 ## Rules
 
@@ -17,6 +17,7 @@ Authoring rules for this repository: the single source of the user's reusable, p
   - It states when to stop and report instead of guessing, and it ends with a fixed return format.
   - It preloads at most the few skills it always needs (`skills:`) and names the others in its body as "`name` skill" so they load on demand.
   - Never copy skill text into an agent.
+  - `agents/*.md`, in Claude Code format, is the only source. The Codex and Antigravity agent files are rendered from it when installing (`scripts/render-agent.sh`): never write or commit one by hand, and keep an agent's body true in every tool.
 - **No duplicated work across roles.** Agents and skills must keep the division in the README: the builder runs only the checks that cover its change, the reviewer reads only the diff, and the full gate runs once, before a commit.
 - **Resolvable references:** every skill an agent preloads or names must exist under `skills/`.
 - **Edit here first,** then run `bash scripts/install.sh`. The installed copies must stay identical: `bash scripts/install.sh --check`.
@@ -26,6 +27,6 @@ Authoring rules for this repository: the single source of the user's reusable, p
 ## Before calling a change done
 
 ```bash
-bash scripts/check.sh            # names, skill references, git-write hook behaviour
+bash scripts/check.sh            # names, skill references, rendering, git-write hook behaviour
 bash scripts/install.sh --check  # after installing: installed copies match this repository
 ```

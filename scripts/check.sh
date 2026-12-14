@@ -2,7 +2,8 @@
 # Repository checks, run before calling any change done:
 #   1. every agent and skill has a frontmatter name equal to its file or directory name;
 #   2. every skill an agent preloads (skills:) or names in its body ("`name` skill") exists here;
-#   3. the git-write hook blocks write commands and lets read-only ones through.
+#   3. every agent renders as a Codex and as an Antigravity agent file;
+#   4. the git-write hook blocks write commands and lets read-only ones through.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 failures=0
@@ -24,6 +25,12 @@ for agent in agents/*.md; do
   named=$(grep -oE '`[a-z0-9-]+` skill' "$agent" | sed -E 's/`([a-z0-9-]+)` skill/\1/')
   for skill in $preloaded $named; do
     [ -f "skills/$skill/SKILL.md" ] || fail "$agent: skill '$skill' is not in skills/"
+  done
+done
+
+for agent in agents/*.md; do
+  for target in codex antigravity; do
+    error=$(bash scripts/render-agent.sh "$target" "$agent" 2>&1 >/dev/null) || fail "$error"
   done
 done
 

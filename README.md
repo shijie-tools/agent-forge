@@ -1,6 +1,6 @@
 # agent-forge
 
-Reusable, project-agnostic [Claude Code](https://code.claude.com/docs) subagents and skills for the user's projects. A generic agent knows *how* to work; each project supplies *what* its rules are (its `AGENTS.md` and its conventions skill), which the agent reads at run time.
+Reusable, project-agnostic subagents and skills for the user's projects, written for [Claude Code](https://code.claude.com/docs) and also installed for Codex and Antigravity. A generic agent knows *how* to work; each project supplies *what* its rules are (its `AGENTS.md` and its conventions skill), which the agent reads at run time.
 
 The previous Antigravity-format contents are kept on the `legacy` branch.
 
@@ -17,20 +17,36 @@ The previous Antigravity-format contents are kept on the `legacy` branch.
 | `skills/python-library-conventions/` | Packaging, public API, versions, output changes, golden tests, private git dependencies (self-authored) |
 | `skills/typescript-react-house-style/` | The user's own rules for TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm (self-authored) |
 | `skills/` (the rest) | Vendored third-party skills, unmodified; see below |
-| `scripts/install.sh` | Copies agents, skills and hooks into `~/.claude` (`--check` only compares) |
-| `scripts/check.sh` | Repository checks: names, skill references, hook behaviour |
+| `scripts/install.sh` | Copies agents, skills and hooks into `~/.claude`, and agents and skills to Codex and Antigravity (`--check` only compares) |
+| `scripts/render-agent.sh` | Renders one `agents/*.md` as a Codex or an Antigravity agent file; `install.sh` calls it |
+| `scripts/check.sh` | Repository checks: names, skill references, rendering for the other tools, hook behaviour |
 
 ## Install
 
 ```bash
 bash scripts/check.sh
-bash scripts/install.sh          # copies into ~/.claude/{agents,skills,hooks}
+bash scripts/install.sh          # copies into ~/.claude/{agents,skills,hooks}, and to Codex and Antigravity
 bash scripts/install.sh --check  # confirms the installed copies match
 ```
 
 Installing as plain user-level files, not as a Claude Code plugin, is deliberate: Claude Code ignores the `hooks` of agents that come from a plugin, and the git-write hook must run.
 
 Skills installed in `~/.claude/skills` are also visible to the main agent in every project, not only to these subagents.
+
+### Codex and Antigravity
+
+`agents/*.md`, in Claude Code format, is the only source. `install.sh` renders each agent in the other tools' formats and skips a tool whose directory does not exist:
+
+| Tool | Agents | Skills |
+|---|---|---|
+| Codex | `~/.codex/agents/<name>.toml` | `~/.agents/skills/` |
+| Antigravity | `~/.gemini/config/agents/<name>.md` | `~/.agents/skills/` (shared with Codex) |
+
+The body of an agent is the same in every tool. What the wrapper cannot carry over:
+
+- **The git-write hook.** Neither tool scopes a hook to one agent, so there the rule against git writes is an instruction, not a hook.
+- **Skill preloading.** `skills:` becomes a first instruction to load those skills by name.
+- **The tool list** in Codex, which has none per agent: a Codex agent works in the sandbox and approval mode of the session that spawns it. In Antigravity, `tools:` maps to its own tool names.
 
 ## Vendored skills
 
