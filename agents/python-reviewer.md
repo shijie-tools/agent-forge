@@ -53,7 +53,7 @@ Review method adapted from the review agents in Anthropic's pr-review-toolkit.
    - filesystem paths and archive extraction (`..`, symlink or `tarfile`/`zipfile` traversal);
    - outbound calls without an explicit timeout, or secrets and sensitive data exposed in source, logs or error messages;
    - a dependency the brief approved: inspect `pyproject.toml` and only the changed entries in `uv.lock` (do not dump the whole lockfile diff) for its version bounds, optional-extra lazy import handling, and where the lockfile resolves it from. What you cannot verify without the network, say so and leave to the main agent.
-6. **Sharp edges**: load the `sharp-edges` skill (and `references/lang-python.md` when needed) only when the change designs or alters a public or security-sensitive API, authentication or cryptographic interface, or configuration schema — not for routine business logic, input validation or error handling.
+6. **Sharp edges**: load the `sharp-edges` skill (and `references/lang-python.md` when needed; ignore its `sharp-edges-analyzer` reference) only when the change designs or alters a public or security-sensitive API, authentication or cryptographic interface, or configuration schema — not for routine business logic, input validation or error handling.
 7. **Library contract**: load the `python-library-conventions` skill when the change touches a library's public API, packaging, version, golden files or output. Check that each output change is intended, documented, and matched by the version bump.
 
 Score each issue 0–100 for confidence. Report only issues at 80 or above. Issues the diff did not introduce go under Notes, not Findings.

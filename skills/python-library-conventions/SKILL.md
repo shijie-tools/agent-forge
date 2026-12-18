@@ -1,11 +1,11 @@
 ---
 name: python-library-conventions
-description: Use when creating, packaging, versioning or releasing a Python library that other projects depend on, or when changing its public API or its output. Covers src layout, uv_build, py.typed, __all__, optional extras, SemVer, changelog and deprecation, which version bump an output change needs, golden-file regression tests, fixture licensing, and consuming a private library as a pinned git dependency.
+description: Use when creating, packaging, versioning, deprecating or releasing a Python library, changing its public API, __all__, pyproject.toml, CHANGELOG.md or output format, managing golden-file regression tests or fixture licenses, or consuming a private git dependency with uv.
 ---
 
 # Python Library Conventions
 
-A library is code other projects import, so every change can break someone else's build or output. These conventions follow the PyPA packaging guide, the Scientific Python Development Guide, uv's docs, SemVer and Keep a Changelog (sources at the end). Apply them together with the `python-house-style` skill.
+A library is code other projects import, so every change can break someone else's build or output. These conventions follow the PyPA packaging guide, the Scientific Python Development Guide, uv's docs, SemVer and Keep a Changelog. Apply them together with the `python-house-style` skill.
 
 ## Layout
 
@@ -124,14 +124,3 @@ For converters and other libraries whose output is a whole document, pandoc and 
   - Use a fine-grained personal access token with Contents: read, limited to the library's repository and given an expiry, stored as a repository secret.
   - Before `uv sync --locked`, run `gh auth login --with-token` with that secret, then `gh auth setup-git`.
   - Creating and storing that token needs the user.
-
-## Sources
-
-- PyPA, src layout vs flat layout: https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/
-- PyPA, writing pyproject.toml: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
-- Scientific Python, packaging and pytest guides: https://learn.scientific-python.org/development/guides/
-- Typing spec, distributing type information: https://typing.python.org/en/latest/spec/distributing.html
-- uv, build backend, git dependencies, private repos in GitHub Actions: https://docs.astral.sh/uv/concepts/build-backend/ · https://docs.astral.sh/uv/concepts/projects/dependencies/#git · https://docs.astral.sh/uv/guides/integration/github/#private-repos
-- SemVer: https://semver.org/ · Keep a Changelog: https://keepachangelog.com/en/1.1.0/ · PEP 702: https://peps.python.org/pep-0702/
-- Golden tests: pandoc https://github.com/jgm/pandoc/blob/main/CONTRIBUTING.md · docling https://github.com/docling-project/docling/blob/main/CONTRIBUTING.md
-- arXiv licenses: https://info.arxiv.org/help/license/index.html

@@ -28,28 +28,10 @@
       "installMode": "copy",
       "modified": false
     },
-    "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "path": "skills/skill-creator",
-      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "license": "Apache-2.0",
-      "installMode": "copy",
-      "modified": false
-    },
     "systematic-debugging": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "path": "skills/systematic-debugging",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "license": "MIT",
-      "installMode": "copy",
-      "modified": false
-    },
-    "test-driven-development": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "path": "skills/test-driven-development",
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "license": "MIT",
       "installMode": "copy",

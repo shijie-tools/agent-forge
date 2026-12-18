@@ -14,6 +14,7 @@ The previous Antigravity-format contents are kept on the `legacy` branch.
 | `agents/typescript-builder.md` | Implements one scoped TypeScript and React front-end change test-first and proves it with the project's checks |
 | `agents/typescript-reviewer.md` | Read-only, two-stage review of a front-end change (requirements and scope, then quality and front-end security) |
 | `hooks/block-git-writes.sh` | PreToolUse hook every agent installs: blocks git write and history commands |
+| `skills/developing-test-first/` | Scoped RED-GREEN-REFACTOR test-first discipline (self-authored) |
 | `skills/python-house-style/` | The user's own Python rules (self-authored) |
 | `skills/python-library-conventions/` | Packaging, public API, versions, output changes, golden tests, private git dependencies (self-authored) |
 | `skills/typescript-react-house-style/` | The user's own rules for TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm (self-authored) |
@@ -55,8 +56,7 @@ Copied unmodified at the commits pinned in `skills-lock.json`.
 
 | Skill | Source | License |
 |---|---|---|
-| `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT, see `LICENSES/obra-superpowers-MIT.txt` |
-| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0, see `LICENSES/anthropics-skills-Apache-2.0.txt` |
+| `systematic-debugging`, `verification-before-completion`, `receiving-code-review`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT, see `LICENSES/obra-superpowers-MIT.txt` |
 | `uv`, `ruff` | [astral-sh/agent-plugins](https://github.com/astral-sh/agent-plugins) | Apache-2.0 or MIT; used under MIT, see `LICENSES/astral-sh-agent-plugins-MIT.txt` |
 | `vite`, `vitest` | [antfu/skills](https://github.com/antfu/skills) | MIT, see `LICENSES/antfu-skills-MIT.txt` |
 | `sharp-edges` | [trailofbits/skills](https://github.com/trailofbits/skills) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), © Trail of Bits |

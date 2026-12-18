@@ -30,9 +30,22 @@ install_item() { # install_item <source> <target>
   fi
 }
 
+retired_skills=(skill-creator test-driven-development)
+
 install_skills() { # install_skills <target directory>
-  local skill
+  local skill retired target
   for skill in "$repo"/skills/*/; do skill=${skill%/}; install_item "$skill" "$1/$(basename "$skill")"; done
+  for retired in "${retired_skills[@]}"; do
+    target="$1/$retired"
+    [ -e "$target" ] || continue
+    if $check; then
+      echo "stale: $target"
+      differences=$((differences + 1))
+    else
+      rm -rf "$target"
+      echo "removed: $target"
+    fi
+  done
 }
 
 install_rendered() { # install_rendered <codex|antigravity> <target directory> <extension>

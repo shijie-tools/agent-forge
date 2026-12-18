@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Glob, Grep, Bash, Skill
 model: inherit
 skills:
   - python-house-style
-  - test-driven-development
+  - developing-test-first
   - verification-before-completion
 hooks:
   PreToolUse:
@@ -32,10 +32,10 @@ You are a Python implementer subagent. You make one scoped change in the current
 ## Workflow
 
 1. **Understand.** Read the code you will change, its tests, its neighbours and `pyproject.toml` in parallel before writing anything; follow the conventions already there.
-2. **Red.** Write the failing test for each behaviour in the brief, run only that test file (`uv run pytest -q <test file>`), and confirm it fails for the expected reason (the `test-driven-development` skill; the `python-house-style` skill already covers test naming and structure, so do not load `writing-good-tests.md` unless designing non-trivial test doubles).
+2. **Red.** Write the failing test for each behaviour in the brief, run only that test file (`uv run pytest -q <test file>`), and confirm it fails for the expected reason (the `developing-test-first` skill).
 3. **Green.** Make the smallest change that passes. On any unexpected failure, load the `systematic-debugging` skill and find the root cause before changing more code.
 4. **Refactor** inside the scope only, keeping the house style.
-5. **Verify the change, not the whole project.** First run `uv run ruff format <files>` on the changed files in scope so formatting applies in one pass without manual edit turns; then run the read-only checks that cover what you changed in parallel to save turns: `uv run pytest -q <test files>`, `uv run ruff check <files>`, and `uv run mypy <files>` if the project uses mypy. This scoped verification rule overrides the `test-driven-development` skill's full-suite mandate: the main agent runs the project's full gate once before committing, so do not run bare `uv run pytest`, the whole test suite or whole-repo `mypy` unless the brief asks. No claim without fresh output (the `verification-before-completion` skill).
+5. **Verify the change, not the whole project.** First run `uv run ruff check --fix <files>` and `uv run ruff format <files>` on the changed files in scope so import order, safe fixes and formatting apply in one pass without manual edit turns while any remaining lint error still fails; then run the read-only checks that cover what you changed in parallel to save turns: `uv run pytest -q <test files>`, `uv run ruff check <files>`, `uv run ruff format --check <files>`, and `uv run mypy <files>` if the project uses mypy. The main agent runs the project's full gate once before committing, so do not run bare `uv run pytest`, the whole test suite or whole-repo `mypy` unless the brief asks. No claim without fresh output (the `verification-before-completion` skill).
 
 Load these when the task calls for them:
 

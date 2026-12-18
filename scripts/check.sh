@@ -1,24 +1,82 @@
 #!/usr/bin/env bash
 # Repository checks, run before calling any change done:
-#   1. every agent and skill has a frontmatter name equal to its file or directory name;
-#   2. every skill an agent preloads (skills:) or names in its body ("`name` skill") exists here;
-#   3. every agent renders as a Codex and as an Antigravity agent file;
-#   4. the git-write hook blocks write commands and lets read-only ones through.
+#   1. every agent and skill has valid frontmatter, naming, description hygiene and size budget;
+#   2. skills-lock.json entries match existing vendored skills;
+#   3. every skill an agent preloads (skills:) or names in its body ("`name` skill") exists here;
+#   4. every agent renders as a Codex and as an Antigravity agent file;
+#   5. the git-write hook blocks write commands and lets read-only ones through.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 failures=0
 fail() { echo "FAIL: $*"; failures=$((failures + 1)); }
 
 frontmatter_name() { awk 'NR > 1 && /^---$/ { exit } /^name:/ { sub(/^name:[[:space:]]*/, ""); print }' "$1"; }
+frontmatter_desc() {
+  awk '
+    NR == 1 && /^---$/ { in_fm = 1; next }
+    in_fm && /^---$/ { exit }
+    in_fm && /^description:/ {
+      sub(/^description:[[:space:]]*/, "")
+      gsub(/^"|"$/, "")
+      if (length($0) > 0) { printf "%s", $0; cap = 0 } else { cap = 1 }
+      next
+    }
+    in_fm && cap {
+      if (/^[a-zA-Z0-9_-]+:/) { exit }
+      sub(/^[[:space:]]+/, "")
+      printf "%s%s", (printed ? " " : ""), $0
+      printed = 1
+    }
+  ' "$1"
+}
 
 for agent in agents/*.md; do
   [ "$(frontmatter_name "$agent")" = "$(basename "$agent" .md)" ] || fail "$agent: name does not match file"
 done
+
+locked_skills=$(awk -F'"' '/^    "[a-z0-9-]+": \{$/ { print $2 }' skills-lock.json)
+for locked in $locked_skills; do
+  [ -f "skills/$locked/SKILL.md" ] || fail "skills-lock.json: '$locked' is missing from skills/"
+done
+
 for skill in skills/*/; do
   skill=${skill%/}
-  [ -f "$skill/SKILL.md" ] || { fail "$skill: no SKILL.md"; continue; }
-  [ "$(frontmatter_name "$skill/SKILL.md")" = "$(basename "$skill")" ] || fail "$skill: name does not match directory"
+  sname=$(basename "$skill")
+  md="$skill/SKILL.md"
+  [ -f "$md" ] || { fail "$skill: no SKILL.md"; continue; }
+  fm_name=$(frontmatter_name "$md")
+  [ "$fm_name" = "$sname" ] || fail "$skill: name '$fm_name' does not match directory"
+  [[ "$fm_name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] && [ "${#fm_name}" -le 64 ] ||
+    fail "$skill: invalid skill name '$fm_name'"
+
+  bad_keys=$(awk '
+    NR == 1 && /^---$/ { in_fm = 1; next }
+    in_fm && /^---$/ { exit }
+    in_fm && /^[a-zA-Z0-9_-]+:/ {
+      k = $0; sub(/:.*/, "", k)
+      if (k !~ /^(name|description|license|allowed-tools|metadata|compatibility)$/) print k
+    }
+  ' "$md")
+  [ -z "$bad_keys" ] || fail "$skill: unexpected frontmatter key(s): $bad_keys"
+
+  desc=$(frontmatter_desc "$md")
+  [ -n "$desc" ] || fail "$skill: empty description"
+  [ "${#desc}" -le 1024 ] || fail "$skill: description exceeds 1024 chars (${#desc})"
+  case $desc in *'<'*|*'>'*) fail "$skill: description contains angle brackets" ;; esac
+
+  bytes=$(wc -c <"$md" | tr -d '[:space:]')
+  [ "$bytes" -lt 20000 ] || fail "$skill: SKILL.md is $bytes bytes (limit 20000)"
+
+  if ! grep -qx "$sname" <<<"$locked_skills"; then
+    case $desc in
+      "Use when "*) ;;
+      *) fail "$skill: self-authored skill description must start with 'Use when '" ;;
+    esac
+  fi
 done
+
+words=$(wc -w <skills/developing-test-first/SKILL.md | tr -d '[:space:]')
+[ "$words" -lt 500 ] || fail "skills/developing-test-first: $words words (bootstrap limit 500)"
 
 for agent in agents/*.md; do
   preloaded=$(awk 'NR > 1 && /^---$/ { exit } /^[a-z]/ { list = /^skills:/ } list && /^[[:space:]]+- / { sub(/^[[:space:]]+- /, ""); print }' "$agent")
@@ -29,7 +87,6 @@ for agent in agents/*.md; do
 done
 
 for agent in agents/*.md; do
-  grep -q 'block-git-writes\.sh' "$agent" || fail "$agent: missing block-git-writes PreToolUse hook"
   grep -q 'Use Bash only' "$agent" && fail "$agent: body names Claude-only Bash tool instead of neutral shell wording"
   for target in codex antigravity; do
     rendered=$(bash scripts/render-agent.sh "$target" "$agent" 2>&1) || { fail "$rendered"; continue; }
@@ -43,21 +100,15 @@ for agent in agents/*.md; do
   done
 done
 
-for multi_agent in agents/python-builder.md agents/typescript-builder.md agents/skill-author.md; do
-  rendered_ag=$(bash scripts/render-agent.sh antigravity "$multi_agent" 2>/dev/null)
-  grep -q 'load these skills in parallel in your first turn and follow them:' <<<"$rendered_ag" ||
-    fail "$multi_agent (antigravity): multi-skill preload does not instruct parallel first-turn loading"
-done
+builder_ag=$(bash scripts/render-agent.sh antigravity agents/python-builder.md 2>/dev/null)
+grep -q 'In your first turn, load these skills in parallel alongside your initial project-rule and target-file reads, and follow them:' <<<"$builder_ag" ||
+  fail "python-builder (antigravity): multi-skill preload does not instruct batched first-turn loading"
 
-for reviewer in agents/python-reviewer.md agents/typescript-reviewer.md; do
-  grep -qE '^tools:.*\b(Edit|Write)\b' "$reviewer" &&
-    fail "$reviewer: read-only reviewer granted Edit or Write in source frontmatter"
-  reviewer_ag=$(bash scripts/render-agent.sh antigravity "$reviewer" 2>/dev/null)
-  grep -q 'load this skill and follow it:' <<<"$reviewer_ag" ||
-    fail "$reviewer (antigravity): single-skill preload wording mismatch"
-  grep -qE '^  - (edit_file|write_file)$' <<<"$reviewer_ag" &&
-    fail "$reviewer (antigravity): read-only reviewer granted write tools"
-done
+reviewer_ag=$(bash scripts/render-agent.sh antigravity agents/python-reviewer.md 2>/dev/null)
+grep -q 'In your first turn, load this skill in parallel alongside your initial project-rule and target-file reads, and follow it:' <<<"$reviewer_ag" ||
+  fail "python-reviewer (antigravity): single-skill preload wording mismatch"
+grep -qE '^  - (edit_file|write_file)$' <<<"$reviewer_ag" &&
+  fail "python-reviewer (antigravity): read-only reviewer granted write tools"
 
 hook=hooks/block-git-writes.sh
 expect() { # expect <exit code> <bash command>

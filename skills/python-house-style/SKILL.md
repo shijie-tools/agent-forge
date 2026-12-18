@@ -1,6 +1,6 @@
 ---
 name: python-house-style
-description: Use when writing, editing, testing or reviewing Python code in any of the user's projects. Covers the user's house rules for uv, ruff, mypy, pytest, line layout, comments, errors, tests, dependencies and git. A project's own AGENTS.md or conventions skill overrides it where they conflict.
+description: Use when writing, editing, refactoring, testing or reviewing Python code, or running uv, ruff, mypy or pytest in a Python project.
 ---
 
 # Python House Style
@@ -9,15 +9,19 @@ These are the user's own rules for every Python project. For how the tools work,
 
 **Precedence:** the project's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` > the project's conventions skill > this skill > vendor skills.
 
+The rules bind new and changed code; do not rewrite untouched code only to make it match.
+
 ## Toolchain
 
 | Job | Tool | Command |
 |---|---|---|
 | Environment, dependencies, running | uv | `uv sync`, `uv run <command>` |
-| Lint | ruff | `uv run ruff check .` |
-| Format | ruff | `uv run ruff format .` (check with `--check`) |
-| Types | mypy | `uv run mypy` |
-| Tests | pytest | `uv run pytest` |
+| Lint | ruff | `uv run ruff check <paths>` (`--fix` applies safe fixes when editing) |
+| Format | ruff | `uv run ruff format <paths>` (`--check` when read-only) |
+| Types | mypy | `uv run mypy <paths>` |
+| Tests | pytest | `uv run pytest -q <test files>` |
+
+- These commands are for a narrowed run on changed files (run `ruff check --fix` before `ruff format` when editing). For the full gate before a commit, run the command the project's `AGENTS.md` names, otherwise whole-repository `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest`.
 
 - Never use pip, pipx, poetry or a bare `python` for project code; go through `uv run`.
 - **Dependencies need the user's approval.** Never run `uv add`, `uv pip install` or `uvx <tool>` on your own, not even for a dev tool. If a task seems to need a package, stop and say which one and why.
@@ -41,6 +45,10 @@ These are the user's own rules for every Python project. For how the tools work,
 - Plain functions unless there is state to keep; private helpers start with `_`.
 - Compile regexes once, as module constants, with a comment showing what real text they match.
 - No `print` in library or app code (ruff T20); use the project's logging.
+- Avoid `Any` and `cast`: narrow `object` or validate external data (JSON, YAML, environment, CLI, HTTP payloads) at the boundary. An unavoidable `cast` needs a comment saying why it is safe.
+- Pass an explicit `encoding="utf-8"` whenever opening, reading or writing text files (`open`, `Path.read_text`, `Path.write_text`).
+- Pass an explicit `timeout` on outbound network and subprocess calls.
+- Never pass untrusted input to `shell=True`, `eval`, `exec`, `pickle`, `yaml.load` (use `yaml.safe_load`), string-built SQL, or unchecked path and archive joins (`..` or symlink traversal).
 
 ## Comments and docstrings
 
@@ -68,7 +76,7 @@ Every claim of "works" or "passes" quotes fresh exit codes and summary lines; "s
 
 | When | What | Who |
 |---|---|---|
-| While working | The tests that cover the change, plus lint and format on the changed files (`uv run ruff format <files>` when editing, `ruff format --check <files>` when read-only). Use quiet output (`uv run pytest -q <tests>`, `uv run ruff check <files>`) | Whoever writes the code |
+| While working | On the changed files: `uv run ruff check --fix <files>` then `uv run ruff format <files>` when editing (`ruff check` and `ruff format --check` when read-only), `uv run pytest -q <tests>`, and `uv run mypy <files>` if the project uses mypy | Whoever writes the code |
 | Before a commit | The project's full gate, **once**: the command its `AGENTS.md` names, otherwise the four commands in the toolchain table | Whoever commits |
 | After a push | CI runs the full gate again | CI |
 

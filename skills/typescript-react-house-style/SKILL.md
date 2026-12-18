@@ -1,11 +1,11 @@
 ---
 name: typescript-react-house-style
-description: Use when writing, editing, testing or reviewing TypeScript or React front-end code in any of the user's projects. Covers the user's house rules for npm, tsc, Biome, Vite, Vitest with Testing Library, React 19, Tailwind 4, markup, browser security, comments, errors, tests, dependencies and git. A project's own AGENTS.md or conventions skill overrides it where they conflict.
+description: Use when writing, editing, refactoring, testing or reviewing TypeScript or React front-end code, or working with npm, tsc, Biome, Vite, Vitest, Testing Library or Tailwind CSS.
 ---
 
 # TypeScript and React House Style
 
-These are the user's own rules for every front end built with TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm. For how the tools work, use the vendor skills (`vite`, `vitest`); where they conflict with these rules, these win.
+These are the user's own rules for every front end built with TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm. For how the tools work, use the vendor skills (`vite`, `vitest`), checking `package.json` first when the project pins an older major version; where they conflict with these rules, these win.
 
 **Precedence:** the project's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` > the project's conventions skill > this skill > vendor skills.
 

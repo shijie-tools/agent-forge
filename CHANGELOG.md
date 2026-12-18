@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `developing-test-first` self-authored skill enforcing `< 500`-word RED-GREEN-REFACTOR discipline (including pre-test stash/reference prohibition) with scoped inner-loop verification.
+- Frontmatter schema, trigger-prefix (`Use when ...`), size-budget (`< 20,000` bytes per `SKILL.md`; `< 500` words for `developing-test-first`) and `skills-lock.json` sync checks in `scripts/check.sh`, plus retired-skill cleanup and drift detection in `scripts/install.sh`.
+
+### Changed
+
+- `python-builder`, `typescript-builder` and `skill-author` now use `developing-test-first`, cutting builder skill preload overhead and removing conflicting whole-suite and extra-reference overrides.
+- `python-house-style` now scopes rules to new and changed code, distinguishes edit-time `ruff check --fix` + `ruff format` from read-only checks, and aligns type-boundary (`Any`/`cast`), `encoding="utf-8"`, `timeout` and untrusted-input rules with `python-reviewer`.
+- `typescript-react-house-style` and `python-library-conventions` tighten frontmatter trigger descriptions, note checking `package.json` major versions against vendor `vite`/`vitest` skills, and drop offline-unusable external source URLs.
+- `scripts/render-agent.sh` batches first-turn preloaded skill reads alongside initial project-rule and target-file reads in Codex and Antigravity to save an extra round-trip turn.
+
+### Removed
+
+- Vendored `skill-creator` (and `LICENSES/anthropics-skills-Apache-2.0.txt`) and `test-driven-development` skills, eliminating the 33 KB `SKILL.md` compaction-truncation and trigger-collision overhead.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

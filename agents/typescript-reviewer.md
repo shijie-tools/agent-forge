@@ -56,7 +56,7 @@ Review method adapted from the review agents in Anthropic's pr-review-toolkit.
    - authentication: where a token or session is stored, sent and logged;
    - secrets: a key, token or credential in source, in a `VITE_*` variable or in anything that reaches the bundle;
    - a dependency the brief approved: inspect `package.json` and only the changed entries in `package-lock.json` (do not dump the whole lockfile diff) for its version range, where the lockfile resolves it from, and any install script it adds. What you cannot verify without the network, say so and leave to the main agent.
-6. **Sharp edges**: load the `sharp-edges` skill (and `references/lang-javascript.md` when needed) only when the change designs or alters a security-sensitive API, authentication or cryptographic interface, or configuration schema — not for ordinary UI components, input validation or error handling.
+6. **Sharp edges**: load the `sharp-edges` skill (and `references/lang-javascript.md` when needed; ignore its `sharp-edges-analyzer` reference) only when the change designs or alters a security-sensitive API, authentication or cryptographic interface, or configuration schema — not for ordinary UI components, input validation or error handling.
 
 Score each issue 0–100 for confidence. Report only issues at 80 or above. Issues the diff did not introduce go under Notes, not Findings.
 
