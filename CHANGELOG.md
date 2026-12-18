@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-18
+
+### Added
+
+- **Agents (`agents/`):**
+  - `python-builder` and `python-reviewer` for test-first Python implementation and read-only, two-stage diff review.
+  - `typescript-builder` and `typescript-reviewer` for test-first TypeScript and React front-end implementation and read-only, two-stage diff review (including front-end security checks).
+  - `skill-author` for authoring, porting, auditing and refining Agent Skill (`SKILL.md`) packages with structure and trigger-hygiene verification.
+- **Self-authored skills (`skills/`):**
+  - `python-house-style` covering `uv`, `ruff`, `mypy`, `pytest`, error handling, tests, dependencies and git hygiene.
+  - `python-library-conventions` covering `src` layout, `uv_build`, public APIs, SemVer, changelogs, deprecations, golden-file tests and private git dependencies.
+  - `typescript-react-house-style` covering TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4, browser security and npm.
+- **Vendored skills (`skills/`, pinned in `skills-lock.json` with license texts in `LICENSES/`):**
+  - `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review` and `writing-skills` from `obra/superpowers`.
+  - `skill-creator` from `anthropics/skills`.
+  - `uv` and `ruff` from `astral-sh/agent-plugins`.
+  - `vite` and `vitest` from `antfu/skills`.
+  - `sharp-edges` from `trailofbits/skills`.
+- **Hooks (`hooks/`):**
+  - `block-git-writes.sh` `PreToolUse` hook installed by all agents to block git write and history-mutating commands in subagents while allowing read-only inspection.
+- **Installation and verification scripts (`scripts/`):**
+  - `install.sh` to install agents, skills and hooks into `~/.claude/` and rendered agents plus shared skills for Codex (`~/.codex/`, `~/.agents/skills/`) and Antigravity (`~/.gemini/config/`, `~/.agents/skills/`), with `--check` drift verification.
+  - `render-agent.sh` to render Claude Code `agents/*.md` sources into Codex TOML and Antigravity Markdown (including parallel first-turn skill loading instructions, tool mapping with `manage_task` and `inheritMcp: false`).
+  - `check.sh` to validate frontmatter names, resolvable skill references, cross-tool rendering invariants and git-write hook behaviour.
+- **Documentation:**
+  - `README.md` documenting repository contents, installation, cross-tool rendering differences, vendored skill provenance and role division.
+  - `AGENTS.md` defining repository authoring, vendoring, commit and release rules.
+
+[Unreleased]: https://github.com/shijie-tools/agent-forge/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shijie-tools/agent-forge/releases/tag/v0.1.0
