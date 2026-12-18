@@ -7,7 +7,7 @@ description: Use when writing, editing, testing or reviewing Python code in any 
 
 These are the user's own rules for every Python project. For how the tools work, use the vendor skills (`uv`, `ruff`); where they conflict with these rules, these win.
 
-**Precedence:** the project's `AGENTS.md` / `CLAUDE.md` > the project's conventions skill > this skill > vendor skills.
+**Precedence:** the project's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` > the project's conventions skill > this skill > vendor skills.
 
 ## Toolchain
 
@@ -68,7 +68,7 @@ Every claim of "works" or "passes" quotes fresh exit codes and summary lines; "s
 
 | When | What | Who |
 |---|---|---|
-| While working | The tests that cover the change, plus lint and format checks on the changed files. Use quiet output (`uv run pytest -q <tests>`, `uv run ruff check <files>`) | Whoever writes the code |
+| While working | The tests that cover the change, plus lint and format on the changed files (`uv run ruff format <files>` when editing, `ruff format --check <files>` when read-only). Use quiet output (`uv run pytest -q <tests>`, `uv run ruff check <files>`) | Whoever writes the code |
 | Before a commit | The project's full gate, **once**: the command its `AGENTS.md` names, otherwise the four commands in the toolchain table | Whoever commits |
 | After a push | CI runs the full gate again | CI |
 
