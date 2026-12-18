@@ -29,9 +29,34 @@ for agent in agents/*.md; do
 done
 
 for agent in agents/*.md; do
+  grep -q 'block-git-writes\.sh' "$agent" || fail "$agent: missing block-git-writes PreToolUse hook"
+  grep -q 'Use Bash only' "$agent" && fail "$agent: body names Claude-only Bash tool instead of neutral shell wording"
   for target in codex antigravity; do
-    error=$(bash scripts/render-agent.sh "$target" "$agent" 2>&1 >/dev/null) || fail "$error"
+    rendered=$(bash scripts/render-agent.sh "$target" "$agent" 2>&1) || { fail "$rendered"; continue; }
+    if [ "$target" = antigravity ]; then
+      grep -q '^inheritMcp: false$' <<<"$rendered" || fail "$agent (antigravity): missing inheritMcp: false"
+      grep -q '^tools:.*Bash' "$agent" && {
+        grep -q '^  - run_command$' <<<"$rendered" || fail "$agent (antigravity): Bash did not map to run_command"
+        grep -q '^  - manage_task$' <<<"$rendered" || fail "$agent (antigravity): Bash did not map to manage_task"
+      }
+    fi
   done
+done
+
+for multi_agent in agents/python-builder.md agents/typescript-builder.md agents/skill-author.md; do
+  rendered_ag=$(bash scripts/render-agent.sh antigravity "$multi_agent" 2>/dev/null)
+  grep -q 'load these skills in parallel in your first turn and follow them:' <<<"$rendered_ag" ||
+    fail "$multi_agent (antigravity): multi-skill preload does not instruct parallel first-turn loading"
+done
+
+for reviewer in agents/python-reviewer.md agents/typescript-reviewer.md; do
+  grep -qE '^tools:.*\b(Edit|Write)\b' "$reviewer" &&
+    fail "$reviewer: read-only reviewer granted Edit or Write in source frontmatter"
+  reviewer_ag=$(bash scripts/render-agent.sh antigravity "$reviewer" 2>/dev/null)
+  grep -q 'load this skill and follow it:' <<<"$reviewer_ag" ||
+    fail "$reviewer (antigravity): single-skill preload wording mismatch"
+  grep -qE '^  - (edit_file|write_file)$' <<<"$reviewer_ag" &&
+    fail "$reviewer (antigravity): read-only reviewer granted write tools"
 done
 
 hook=hooks/block-git-writes.sh
