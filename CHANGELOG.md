@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
 ### Added
 
 - `developing-test-first` self-authored skill enforcing `< 500`-word RED-GREEN-REFACTOR discipline (including pre-test stash/reference prohibition) with scoped inner-loop verification.
@@ -21,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- Vendored `skill-creator` (and `LICENSES/anthropics-skills-Apache-2.0.txt`) and `test-driven-development` skills, eliminating the 33 KB `SKILL.md` compaction-truncation and trigger-collision overhead.
+- **Breaking:** Vendored `skill-creator` (and `LICENSES/anthropics-skills-Apache-2.0.txt`) and `test-driven-development` skills, eliminating the 33 KB `SKILL.md` compaction-truncation and trigger-collision overhead.
 
 ## [0.1.0] - 2026-12-18
 
@@ -51,5 +53,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `README.md` documenting repository contents, installation, cross-tool rendering differences, vendored skill provenance and role division.
   - `AGENTS.md` defining repository authoring, vendoring, commit and release rules.
 
-[Unreleased]: https://github.com/shijie-tools/agent-forge/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/shijie-tools/agent-forge/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/shijie-tools/agent-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/shijie-tools/agent-forge/releases/tag/v0.1.0
