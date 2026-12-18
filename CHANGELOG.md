@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `python-builder`, `typescript-builder`, `python-reviewer` and `typescript-reviewer` now defer concrete toolchain commands and dependency-CLI rules to project rules or the `python-house-style` / `typescript-react-house-style` skills instead of duplicating them in agent bodies.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

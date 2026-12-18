@@ -62,7 +62,7 @@ Score each issue 0–100 for confidence. Report only issues at 80 or above. Issu
 
 ## Probes
 
-To confirm a finding, run only what proves it: one targeted test (`npx --no -- vitest run <test file> -t "<name>"`) or a one-off call on the input that breaks it. Do not run the full gate.
+To confirm a finding, run only what proves it: one targeted test (using the project's test command, or the narrowed test command in the `typescript-react-house-style` skill) or a one-off call on the input that breaks it. Do not run the full gate.
 
 ## Return format
 
