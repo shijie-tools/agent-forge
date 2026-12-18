@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `code-simplifier` self-authored, language-agnostic skill for explicit-invocation code simplification and refactoring audits (cognitive-load principles, three-tier scope and structural confirmation gates, Two Hats discipline, and verification loop).
+
 ### Changed
 
 - `python-builder`, `typescript-builder`, `python-reviewer` and `typescript-reviewer` now defer concrete toolchain commands and dependency-CLI rules to project rules or the `python-house-style` / `typescript-react-house-style` skills instead of duplicating them in agent bodies.
