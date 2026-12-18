@@ -23,6 +23,10 @@ Authoring rules for this repository: the single source of the user's reusable, p
 - **Edit here first,** then run `bash scripts/install.sh`. The installed copies must stay identical: `bash scripts/install.sh --check`.
 - **No secrets.** Never commit secrets, tokens or credentials.
 - **Commits:** follow Conventional Commits and carry no AI attribution lines.
+- **Versioning and changelog:**
+  - Follow [SemVer](https://semver.org/) (`0.y.z` while settling; annotated git tags `vX.Y.Z`) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) in `CHANGELOG.md`.
+  - Record user-facing changes under `## [Unreleased]` (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`).
+  - Cut a release in a dedicated commit (`chore(release): vX.Y.Z`) that moves `Unreleased` entries into `## [X.Y.Z] - YYYY-MM-DD`, updates the compare links, and is tagged with `git tag -a vX.Y.Z -m "vX.Y.Z"`. Never move or re-tag a pushed tag.
 
 ## Before calling a change done
 
