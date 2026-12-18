@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 ### Added
 
 - `code-simplifier` self-authored, language-agnostic skill for explicit-invocation code simplification and refactoring audits (cognitive-load principles, three-tier scope and structural confirmation gates, Two Hats discipline, and verification loop).
@@ -62,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `README.md` documenting repository contents, installation, cross-tool rendering differences, vendored skill provenance and role division.
   - `AGENTS.md` defining repository authoring, vendoring, commit and release rules.
 
-[Unreleased]: https://github.com/shijie-tools/agent-forge/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/shijie-tools/agent-forge/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/shijie-tools/agent-forge/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/shijie-tools/agent-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/shijie-tools/agent-forge/releases/tag/v0.1.0
