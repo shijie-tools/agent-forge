@@ -46,8 +46,8 @@ Skills installed in `~/.claude/skills` are also visible to the main agent in eve
 The body of an agent is the same in every tool. What the wrapper cannot carry over:
 
 - **The git-write hook.** Neither tool scopes a hook to one agent, so there the rule against git writes is an instruction, not a hook.
-- **Skill preloading.** `skills:` becomes a first instruction to load those skills by name.
-- **The tool list** in Codex, which has none per agent: a Codex agent works in the sandbox and approval mode of the session that spawns it. In Antigravity, `tools:` maps to its own tool names.
+- **Skill preloading.** `skills:` becomes a first-turn instruction to load those skills by name (in parallel when more than one).
+- **The tool list** in Codex, which has none per agent: a Codex agent works in the sandbox and approval mode of the session that spawns it. In Antigravity, `tools:` maps to its own tool names (including `manage_task` alongside `run_command`) with `inheritMcp: false`.
 
 ## Vendored skills
 
