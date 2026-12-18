@@ -19,6 +19,7 @@ The previous Antigravity-format contents are kept on the `legacy` branch.
 | `skills/python-house-style/` | The user's own Python rules (self-authored) |
 | `skills/python-library-conventions/` | Packaging, public API, versions, output changes, golden tests, private git dependencies (self-authored) |
 | `skills/typescript-react-house-style/` | The user's own rules for TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm (self-authored) |
+| `skills/verification-before-completion/` | Fresh-evidence completion verification gate (self-authored) |
 | `skills/` (the rest) | Vendored third-party skills, unmodified; see below |
 | `scripts/install.sh` | Copies agents, skills and hooks into `~/.claude`, and agents and skills to Codex and Antigravity (`--check` only compares) |
 | `scripts/render-agent.sh` | Renders one `agents/*.md` as a Codex or an Antigravity agent file; `install.sh` calls it |
@@ -57,7 +58,7 @@ Copied unmodified at the commits pinned in `skills-lock.json`.
 
 | Skill | Source | License |
 |---|---|---|
-| `systematic-debugging`, `verification-before-completion`, `receiving-code-review`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT, see `LICENSES/obra-superpowers-MIT.txt` |
+| `systematic-debugging`, `receiving-code-review`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT, see `LICENSES/obra-superpowers-MIT.txt` |
 | `uv`, `ruff` | [astral-sh/agent-plugins](https://github.com/astral-sh/agent-plugins) | Apache-2.0 or MIT; used under MIT, see `LICENSES/astral-sh-agent-plugins-MIT.txt` |
 | `vite`, `vitest` | [antfu/skills](https://github.com/antfu/skills) | MIT, see `LICENSES/antfu-skills-MIT.txt` |
 | `sharp-edges` | [trailofbits/skills](https://github.com/trailofbits/skills) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), © Trail of Bits |
@@ -78,6 +79,6 @@ Each agent's context starts clean and loads its skills for certain, so it stays 
 |---|---|---|
 | Main agent | Plans with the user and writes the brief. Reviews the builder's **diff**. Runs the full gate **once** before committing, and commits after the user confirms | Reread the changed code from scratch |
 | Builder (`python-builder`, `typescript-builder`) | Reads and changes the code test-first. Runs the tests and lint that cover the change. Reports a diff summary | Run the full gate; commit |
-| Reviewer (`python-reviewer`, `typescript-reviewer`) | Reviews the **diff** against the requirements, only for high-risk changes (public API or output format, security-sensitive code, data migrations, a new dependency) | Reread whole files; run the full gate; commit |
+| Reviewer (`python-reviewer`, `typescript-reviewer`) | Reviews the **diff** against the requirements, only for high-risk changes (public API or output format, security-sensitive code, data migrations, a new dependency) | Reread whole files; rerun linters, typecheckers or full/snapshot suites; commit |
 | Skill author (`skill-author`) | Authors, ports, audits or refines one `SKILL.md` package inside the target directory, verifies its structure and trigger hygiene, and proposes subagent test scenarios | Spawn subagents; make network calls; run the full gate; commit |
 | CI | Runs the full gate after a push | — |

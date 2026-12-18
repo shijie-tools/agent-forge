@@ -1,120 +1,44 @@
 ---
 name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: Use when about to claim work is complete, fixed, or passing, or before committing, pushing, opening a PR, or reporting a subagent's task as done.
 ---
 
 # Verification Before Completion
 
-## Overview
-
-**Core principle:** Evidence before claims, always.
-
-**Violating the letter of this rule is violating the spirit of this rule.**
+**Core principle:** Evidence before claims, always. **Violating the letter of this rule is violating its spirit.**
 
 ## The Iron Law
 
-```
+```text
 NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+If you have not run the proving command **after your last edit** and inspected its output in this turn, you cannot claim or imply success.
 
-## The Gate Function
+## The Gate
 
-```
-BEFORE claiming any status or expressing satisfaction:
+Before stating any status, satisfaction, or completion (including paraphrases):
 
-1. IDENTIFY: What command proves this claim?
-2. RUN: Execute the FULL command (fresh, complete)
-3. READ: Full output, check exit code, count failures
-4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
-   - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
+1. **Identify** the exact command or diff inspection that proves the claim.
+2. **Run** it fresh and complete after the final edit.
+3. **Read** the full output, exit code, and failure count.
+4. **Verify** whether output actually confirms the claim; if not, report actual state with evidence.
+5. **Quote** command, exit code, and verbatim summary lines alongside the claim.
 
-Skip any step = lying, not verifying
-```
+## What Counts as Proof
 
-## Common Failures
+| Claim | Required fresh evidence | Not sufficient |
+|---|---|---|
+| Tests pass | Test command exit 0 and 0 failures | Earlier run before last edit, "should pass" |
+| Linter / types clean | Linter and typechecker exit 0 | Partial check, or lint used as proof of types/build |
+| Build succeeds | Build command exit 0 | Passing lint or tests |
+| Bug / regression fixed | Failing symptom reproduced or red-green verified, then passes | Code changed and assumed fixed |
+| Subagent task done | VCS diff inspected plus fresh check output | Subagent's "success" report alone |
+| Requirements met | Item-by-item check against scope and evidence | Passing tests alone |
 
-| Claim | Requires | Not Sufficient |
-|-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
-| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
-| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
-| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
-| Agent completed | VCS diff shows changes | Agent reports "success" |
-| Requirements met | Line-by-line checklist | Tests passing |
+## Red Flags — STOP and Verify
 
-## Red Flags - STOP
-
-- Using "should", "probably", "seems to"
-- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
-- Trusting agent success reports
-- Relying on partial verification
-- Thinking "just this once"
-- Tired and wanting work over
-- **ANY wording implying success without having run verification**
-
-## Rationalization Prevention
-
-| Excuse | Reality |
-|--------|---------|
-| "Should work now" | RUN the verification |
-| "I'm confident" | Confidence ≠ evidence |
-| "Just this once" | No exceptions |
-| "Linter passed" | Linter ≠ compiler |
-| "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
-| "Partial check is enough" | Partial proves nothing |
-| "Different words so rule doesn't apply" | Spirit over letter |
-
-## Key Patterns
-
-**Tests:**
-```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
-❌ "Should pass now" / "Looks correct"
-```
-
-**Regression tests (TDD Red-Green):**
-```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
-❌ "I've written a regression test" (without red-green verification)
-```
-
-**Build:**
-```
-✅ [Run build] [See: exit 0] "Build passes"
-❌ "Linter passed" (linter doesn't check compilation)
-```
-
-**Requirements:**
-```
-✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
-❌ "Tests pass, phase complete"
-```
-
-**Agent delegation:**
-```
-✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
-❌ Trust agent report
-```
-
-## When To Apply
-
-**ALWAYS before:**
-- ANY variation of success/completion claims
-- ANY expression of satisfaction
-- ANY positive statement about work state
-- Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
-
-**Rule applies to:**
-- Exact phrases
-- Paraphrases and synonyms
-- Implications of success
-- ANY communication suggesting completion/correctness
+- Hedging or premature praise ("should", "probably", "seems to", "looks fixed", "Done!", "Perfect!")
+- Relying on stale output from before your last edit, partial checks, confidence, fatigue, or "just this once"
+- Treating linter output as proof of compilation/types, or trusting a subagent report without inspecting the diff
+- Rephrasing a completion claim to dodge the rule: any wording implying success requires fresh evidence

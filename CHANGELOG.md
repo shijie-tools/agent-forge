@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `python-reviewer` and `typescript-reviewer` drop eager house-style skill preloading, keep high-frequency review criteria inline, load specialist skills only on strict triggers, forbid rerunning linters/typecheckers/full snapshot suites, combine initial `git status`/`diff --stat`/`diff` inspection into one command, and batch reproduction probes into a single command (keeping `model: inherit`).
+- `python-house-style` and `typescript-react-house-style` recommend running edit-time inner-loop checks (`ruff check --fix && ruff format && mypy && pytest` / `biome check --write && tsc && vitest run`) as one chained command to reduce extra inference rounds.
+- `verification-before-completion` is now a lean self-authored skill (`< 500` words, removed from `skills-lock.json`) retaining the Iron Law, 5-step gate, proof matrix and anti-rationalization red flags without repetitive prose; `developing-test-first` deduplicates its rationalization table into its red-flags checklist.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added

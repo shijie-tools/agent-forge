@@ -46,15 +46,6 @@
       "installMode": "copy",
       "modified": false
     },
-    "verification-before-completion": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "path": "skills/verification-before-completion",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "license": "MIT",
-      "installMode": "copy",
-      "modified": false
-    },
     "vite": {
       "source": "antfu/skills",
       "sourceType": "github",

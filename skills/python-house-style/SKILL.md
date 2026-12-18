@@ -21,7 +21,9 @@ The rules bind new and changed code; do not rewrite untouched code only to make 
 | Types | mypy | `uv run mypy <paths>` |
 | Tests | pytest | `uv run pytest -q <test files>` |
 
-- These commands are for a narrowed run on changed files (run `ruff check --fix` before `ruff format` when editing). For the full gate before a commit, run the command the project's `AGENTS.md` names, otherwise whole-repository `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest`.
+- These commands are for a narrowed run on changed files. After editing, chain them into **one single command** so safe lint fixes, formatting, type checking and targeted tests finish in one turn instead of separate rounds (omit `mypy` if the project does not use it):
+  `uv run ruff check --fix <files> && uv run ruff format <files> && uv run mypy <files> && uv run pytest -q <tests>` (using your shell's fail-fast chaining).
+- For the full gate before a commit, run the command the project's `AGENTS.md` names, otherwise whole-repository `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest`.
 
 - Never use pip, pipx, poetry or a bare `python` for project code; go through `uv run`.
 - **Dependencies need the user's approval.** Never run `uv add`, `uv pip install` or `uvx <tool>` on your own, not even for a dev tool. If a task seems to need a package, stop and say which one and why.
@@ -76,7 +78,7 @@ Every claim of "works" or "passes" quotes fresh exit codes and summary lines; "s
 
 | When | What | Who |
 |---|---|---|
-| While working | On the changed files: `uv run ruff check --fix <files>` then `uv run ruff format <files>` when editing (`ruff check` and `ruff format --check` when read-only), `uv run pytest -q <tests>`, and `uv run mypy <files>` if the project uses mypy | Whoever writes the code |
+| While working | On the changed files, run in one chained command after edits: `uv run ruff check --fix <files> && uv run ruff format <files> && uv run mypy <files> && uv run pytest -q <tests>` (omit `mypy` if unused; when read-only, use `ruff check` and `ruff format --check`) | Whoever writes the code |
 | Before a commit | The project's full gate, **once**: the command its `AGENTS.md` names, otherwise the four commands in the toolchain table | Whoever commits |
 | After a push | CI runs the full gate again | CI |
 

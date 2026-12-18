@@ -29,19 +29,11 @@ Wrote production code before its test? **Delete it completely and start over.**
 4. **Verify GREEN — Scoped verification.** Re-run the **targeted test file(s)** until green with clean output. Do **not** run the full repository suite on inner cycles when a pre-commit gate runs once before commit; report any failure you observe by name.
 5. **REFACTOR — Clean up within scope.** Remove duplication and clarify names while keeping targeted tests green, then repeat from RED.
 
-## Common Rationalizations
-
-| Excuse | Reality |
-|---|---|
-| "`git stash` / comment out code, see tests fail, then restore it" | Restoring pre-written code ships untested branches and biases tests. Delete it and drive each branch from RED. |
-| "Deleting hours of manually verified work under a deadline is wasteful" | Sunk cost is spent; manual runs are ad-hoc. Knowing the fix makes rebuilding test-first fast. |
-| "Too simple to test" or "Tests right after achieve the same thing" | First-run passing tests prove nothing; test-first defines behavior before code biases you. |
-| "Run the full test suite now to be safe" | Scoped tests prove your change in seconds; the full gate runs once before commit. |
-
 ## Red Flags — STOP and Start Over
 
-- Production code written, stashed, commented out, or kept as reference before its failing test ran
-- Skipping RED, or accepting a syntax/import error as RED
-- "Manual testing proved it", "spirit not ritual", "pragmatic not dogmatic", or "just this once"
+- Production code written, `git stash`ed, commented out, copied aside, or kept as reference before its failing test ran
+- Skipping RED, accepting a syntax/import error as RED, or writing "tests right after" for code deemed "too simple"
+- Keeping pre-test work due to sunk cost, deadlines, "manual testing proved it", "spirit not ritual", "pragmatic not dogmatic", or "just this once"
+- Running the full repository suite on inner cycles instead of targeted tests when a pre-commit gate runs once before commit
 
 **Any red flag means: delete pre-test code and start from RED.**

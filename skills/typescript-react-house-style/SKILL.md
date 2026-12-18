@@ -20,7 +20,9 @@ The rules cover code, not visual design: colours, layout and look come from the 
 | Lint, format, import order | Biome | `npx --no -- biome check <paths>` (`--write` applies formatting and safe fixes) |
 | Tests | Vitest | `npx --no -- vitest run <test files>` |
 
-- These commands are for a narrowed run. For the whole project use the scripts in `package.json` (`npm run <script>`): they carry the project's own flags.
+- These commands are for a narrowed run. After editing, chain them into **one single command** so formatting, safe lint fixes, type checking and targeted tests finish in one turn instead of separate rounds:
+  `npx --no -- biome check --write <files> && npx --no -- tsc --noEmit && npx --no -- vitest run <tests>` (use `tsc -b --noEmit` when `tsconfig.json` has `references`, and your shell's fail-fast chaining).
+- For the whole project use the scripts in `package.json` (`npm run <script>`): they carry the project's own flags.
 - Only npm. Never pnpm, yarn or bun, and never a second lockfile.
 - **Dependencies need the user's approval.** Never run `npm install <package>`, `npm update` or `npm audit fix` on your own, and never edit the dependencies in `package.json` or anything in `package-lock.json` by hand. If a task seems to need a package, stop and say which one and why.
 - Always `npx --no -- <tool>`, and only for tools the project already has:
@@ -128,7 +130,7 @@ Every claim of "works" or "passes" quotes fresh exit codes and summary lines; "s
 
 | When | What | Who |
 |---|---|---|
-| While working | The tests that cover the change (`npx --no -- vitest run <tests>`), Biome on the changed files (`npx --no -- biome check --write <files>` when editing, `biome check <files>` when read-only), and the project's type check | Whoever writes the code |
+| While working | Run in one chained command after edits: `npx --no -- biome check --write <files> && <typecheck> && npx --no -- vitest run <tests>` (use `biome check <files>` without `--write` when read-only) | Whoever writes the code |
 | Before a commit | The project's full gate, **once**: the command its `AGENTS.md` names, otherwise its `package.json` scripts for types, Biome, tests and the production build | Whoever commits |
 | After a push | CI runs the full gate again | CI |
 

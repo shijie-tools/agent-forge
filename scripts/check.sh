@@ -75,8 +75,10 @@ for skill in skills/*/; do
   fi
 done
 
-words=$(wc -w <skills/developing-test-first/SKILL.md | tr -d '[:space:]')
-[ "$words" -lt 500 ] || fail "skills/developing-test-first: $words words (bootstrap limit 500)"
+for bootstrap_skill in developing-test-first verification-before-completion; do
+  words=$(wc -w <"skills/$bootstrap_skill/SKILL.md" | tr -d '[:space:]')
+  [ "$words" -lt 500 ] || fail "skills/$bootstrap_skill: $words words (bootstrap limit 500)"
+done
 
 for agent in agents/*.md; do
   preloaded=$(awk 'NR > 1 && /^---$/ { exit } /^[a-z]/ { list = /^skills:/ } list && /^[[:space:]]+- / { sub(/^[[:space:]]+- /, ""); print }' "$agent")
@@ -104,11 +106,31 @@ builder_ag=$(bash scripts/render-agent.sh antigravity agents/python-builder.md 2
 grep -q 'In your first turn, load these skills in parallel alongside your initial project-rule and target-file reads, and follow them:' <<<"$builder_ag" ||
   fail "python-builder (antigravity): multi-skill preload does not instruct batched first-turn loading"
 
-reviewer_ag=$(bash scripts/render-agent.sh antigravity agents/python-reviewer.md 2>/dev/null)
-grep -q 'In your first turn, load this skill in parallel alongside your initial project-rule and target-file reads, and follow it:' <<<"$reviewer_ag" ||
-  fail "python-reviewer (antigravity): single-skill preload wording mismatch"
-grep -qE '^  - (edit_file|write_file)$' <<<"$reviewer_ag" &&
-  fail "python-reviewer (antigravity): read-only reviewer granted write tools"
+for reviewer in python-reviewer typescript-reviewer; do
+  reviewer_ag=$(bash scripts/render-agent.sh antigravity "agents/$reviewer.md" 2>/dev/null)
+  grep -qE 'In your first turn, load th(is|ese) skill' <<<"$reviewer_ag" &&
+    fail "$reviewer (antigravity): reviewer should not eagerly preload skills"
+  grep -qE '^  - (edit_file|write_file)$' <<<"$reviewer_ag" &&
+    fail "$reviewer (antigravity): read-only reviewer granted write tools"
+done
+
+single_fixture=$(mktemp)
+trap 'rm -f "$single_fixture"' EXIT
+cat >"$single_fixture" <<'EOF'
+---
+name: single-skill-fixture
+description: Fixture verifying single-skill preload rendering.
+tools: Read
+model: inherit
+skills:
+  - python-house-style
+---
+
+Body.
+EOF
+single_ag=$(bash scripts/render-agent.sh antigravity "$single_fixture" 2>/dev/null)
+grep -q 'In your first turn, load this skill in parallel alongside your initial project-rule and target-file reads, and follow it:' <<<"$single_ag" ||
+  fail "render-agent.sh (antigravity): single-skill preload wording mismatch"
 
 hook=hooks/block-git-writes.sh
 expect() { # expect <exit code> <bash command>
