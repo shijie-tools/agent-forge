@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `python-builder`, `typescript-builder`, `python-reviewer` and `typescript-reviewer` now defer concrete toolchain commands and dependency-CLI rules to project rules or the `python-house-style` / `typescript-react-house-style` skills instead of duplicating them in agent bodies.
+- `skill-author` now runs a dedicated `quality > cost > speed` tightening pass before verification (cutting boilerplate, tightening negative trigger boundaries and avoiding unnecessary read turns without weakening guardrails or verification).
 
 ## [0.2.0] - 2026-12-18
 
