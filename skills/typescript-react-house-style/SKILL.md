@@ -7,7 +7,7 @@ description: Use when writing, editing, testing or reviewing TypeScript or React
 
 These are the user's own rules for every front end built with TypeScript, React 19, Vite, Vitest with Testing Library, Biome, Tailwind 4 and npm. For how the tools work, use the vendor skills (`vite`, `vitest`); where they conflict with these rules, these win.
 
-**Precedence:** the project's `AGENTS.md` / `CLAUDE.md` > the project's conventions skill > this skill > vendor skills.
+**Precedence:** the project's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` > the project's conventions skill > this skill > vendor skills.
 
 The rules cover code, not visual design: colours, layout and look come from the brief or the project. They bind new and changed code; do not rewrite untouched code only to make it match.
 
@@ -16,7 +16,7 @@ The rules cover code, not visual design: colours, layout and look come from the 
 | Job | Tool | Command |
 |---|---|---|
 | Install from the lockfile | npm | `npm ci` |
-| Types | tsc | `npx --no -- tsc --noEmit` |
+| Types | tsc | `npx --no -- tsc --noEmit` (`npx --no -- tsc -b --noEmit` when `tsconfig.json` uses `references`) |
 | Lint, format, import order | Biome | `npx --no -- biome check <paths>` (`--write` applies formatting and safe fixes) |
 | Tests | Vitest | `npx --no -- vitest run <test files>` |
 
@@ -27,7 +27,7 @@ The rules cover code, not visual design: colours, layout and look come from the 
   - `--no` refuses to download. In a shell without a terminal, plain `npx <name>` downloads and runs a package it does not find locally, without asking.
   - the `--` keeps the tool's own flags. Without it npx can swallow them and run the tool bare.
 - Run every tool so that it exits: `vitest run`, never bare `vitest`, `--watch` or a dev server, unless the task is to run one.
-- Vite strips types without checking them, so a passing test run or build says nothing about types. `tsc` checks the whole project: given file names it ignores `tsconfig.json`.
+- Vite strips types without checking them, so a passing test run or Vite build says nothing about types. `tsc` checks the whole project: given file names it ignores `tsconfig.json`, and when `tsconfig.json` uses project `references` (such as `"files": []` referencing `tsconfig.app.json`), plain `tsc --noEmit` checks zero files — use the project's typecheck script or `npx --no -- tsc -b --noEmit`.
 - Fix lint and type errors by changing the code. Where one must be silenced:
   - silence one rule on one line, with the reason: `// biome-ignore lint/suspicious/noExplicitAny: <reason>`;
   - same for types: `// @ts-expect-error <reason>`, never `@ts-ignore`;
@@ -128,7 +128,7 @@ Every claim of "works" or "passes" quotes fresh exit codes and summary lines; "s
 
 | When | What | Who |
 |---|---|---|
-| While working | The tests that cover the change (`npx --no -- vitest run <tests>`), Biome on the changed files (`npx --no -- biome check <files>`), and the type check | Whoever writes the code |
+| While working | The tests that cover the change (`npx --no -- vitest run <tests>`), Biome on the changed files (`npx --no -- biome check --write <files>` when editing, `biome check <files>` when read-only), and the project's type check | Whoever writes the code |
 | Before a commit | The project's full gate, **once**: the command its `AGENTS.md` names, otherwise its `package.json` scripts for types, Biome, tests and the production build | Whoever commits |
 | After a push | CI runs the full gate again | CI |
 
